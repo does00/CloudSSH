@@ -113,7 +113,7 @@ export class MCPExecutionDO {
       return Response.json({ error: 'command_blocked' }, { status: 403 });
     // Reserve before any await: concurrent requests never share one operation channel or create an unbounded queue.
     let connection = this.connections.get(serverId);
-    if (connection?.busy || (!connection && this.connections.size >= 2))
+    if (connection?.busy || (!connection && this.connections.size >= 4))
       return Response.json({ error: 'busy' }, { status: 429 });
     if (!connection) {
       connection = {
